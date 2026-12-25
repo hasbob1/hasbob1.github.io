@@ -1,6 +1,8 @@
 ---
 import { services } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
+import { Palette, Clapperboard, Code } from '@lucide/astro';
+const icons = [Palette, Clapperboard, Code];
 ---
 <section id="services">
   <div class="services-header"><SectionHeading label="What I Do" line1="MY" line2="SERVICES" /></div>
@@ -8,8 +10,11 @@ import SectionHeading from './SectionHeading.astro';
     {services.map((s, i) => (
       <article class={`service-card reveal reveal-delay-${i}`}>
         <div class="service-num">{String(i + 1).padStart(2, '0')}</div>
-        <div class="service-icon">{s.icon}</div>
-        <h3 class="service-title">{s.title}</h3>
+<div class="service-icon" style="color: var(--accent)">
+  {icons.map((Icon, n) => n === i && <Icon size={36} stroke-width={1.5} />)}
+</div>
+
+<h3 class="service-title">{s.title}</h3>
         <p class="service-desc">{s.desc}</p>
         <div class="service-tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
       </article>

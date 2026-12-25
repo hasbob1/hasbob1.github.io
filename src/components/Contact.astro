@@ -1,7 +1,8 @@
 ---
 import { budgets, contact, serviceOptions } from '../data/site';
 import SectionHeading from './SectionHeading.astro';
-const info = [['✉', 'Contact', 'Via Social DMs'], ['📍', 'Location', 'Available Worldwide'], ['⚡', 'Response Time', 'Within 24 Hours']];
+import { Mail, MapPin, Zap } from '@lucide/astro';
+const info = [[Mail, 'Contact', 'Via Social DMs'], [MapPin, 'Location', 'Available Worldwide'], [Zap, 'Response Time', 'Within 24 Hours']];
 const selects = [['service', 'Service Needed', serviceOptions], ['budget', 'Project Budget', budgets]] as const;
 ---
 <section id="contact">
@@ -10,9 +11,9 @@ const selects = [['service', 'Service Needed', serviceOptions], ['budget', 'Proj
       <SectionHeading label="Let's Work Together" line1="START A" line2="PROJECT" />
       <p class="contact-desc reveal reveal-delay-2">Ready to bring your vision to life? Whether you need a brand identity, video content, or a custom software solution — I'm just a message away.</p>
       <div class="contact-info-list reveal reveal-delay-3">
-        {info.map(([icon, label, val]) => (
+        {info.map(([Icon, label, val]) => (
           <div class="contact-info-item">
-            <div class="contact-info-icon">{icon}</div>
+            <div class="contact-info-icon"><Icon size={20} /></div>
             <div><div class="contact-info-label">{label}</div><div class="contact-info-val">{val}</div></div>
           </div>
         ))}

@@ -1,41 +1,38 @@
 #about { background: var(--bg); }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
 .about-visual {
-  position: relative; aspect-ratio: 3/4;
+  position: relative; aspect-ratio: 1 / 1;
   background: var(--bg3);
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
-.about-visual-inner {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(80px, 14vw, 180px);
-  color: var(--accent); opacity: 0.15;
-  letter-spacing: -0.03em;
-  animation: floatText 8s ease-in-out infinite;
-}
-@keyframes floatText {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-20px) rotate(-3deg); }
+.about-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .about-visual-label {
-  position: absolute; bottom: 0; left: 0; right: 0;
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 1;
   padding: 24px; background: linear-gradient(to top, rgba(8,8,8,0.95) 0%, transparent 100%);
   font-family: 'Space Mono', monospace; font-size: 0.7rem;
   letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid);
 }
-.about-visual::after {
+.about-visual::after,
+.about-visual::before {
   content: '';
-  position: absolute; top: 16px; right: 16px;
+  position: absolute; z-index: 1;
   width: 60px; height: 60px;
+}
+.about-visual::after {
+  top: 16px; right: 16px;
   border-top: 2px solid var(--accent); border-right: 2px solid var(--accent);
 }
 .about-visual::before {
-  content: '';
-  position: absolute; bottom: 16px; left: 16px;
-  width: 60px; height: 60px;
+  bottom: 16px; left: 16px;
   border-bottom: 2px solid var(--accent); border-left: 2px solid var(--accent);
 }
-.about-content { }
 .about-bio {
   font-size: 1.05rem; color: var(--mid); line-height: 1.8; margin-bottom: 40px;
 }
