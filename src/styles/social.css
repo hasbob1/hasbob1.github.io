@@ -1,0 +1,45 @@
+#social { background: var(--bg2); }
+.social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px; }
+.social-card {
+  position: relative; padding: 40px 32px;
+  border: 1px solid var(--border);
+  overflow: hidden; text-decoration: none;
+  display: block; transition: border-color 0.3s, transform 0.3s;
+  background: var(--bg);
+}
+.social-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+.social-card:hover .social-card-glow { opacity: 1; }
+.social-card-glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(255,60,0,0.08) 0%, transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+  pointer-events: none;
+}
+.social-platform {
+  font-family: 'Space Mono', monospace; font-size: 0.68rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+  margin-bottom: 16px;
+}
+.social-handle {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem;
+  letter-spacing: 0.05em; color: var(--white); margin-bottom: 8px;
+}
+.social-url {
+  font-family: 'Space Mono', monospace; font-size: 0.65rem;
+  color: var(--mid); margin-bottom: 32px; word-break: break-all;
+}
+.social-followers {
+  font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem;
+  color: var(--accent); line-height: 1;
+}
+.social-followers-label {
+  font-family: 'Space Mono', monospace; font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--mid);
+  margin-top: 4px;
+}
+.social-arrow {
+  position: absolute; top: 32px; right: 32px;
+  font-size: 1.2rem; color: var(--border);
+  transition: color 0.3s, transform 0.3s;
+}
+.social-card:hover .social-arrow { color: var(--accent); transform: translate(4px, -4px); }

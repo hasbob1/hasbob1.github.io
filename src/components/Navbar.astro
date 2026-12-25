@@ -1,0 +1,10 @@
+---
+import { nav, profile } from '../data/site';
+---
+<nav>
+  <a href="#hero" class="nav-logo">{profile.brand[0]}<span>{profile.brand[1]}</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul class="nav-links" id="menu">
+    {nav.map((id) => <li><a href={`#${id}`}>{id}</a></li>)}
+  </ul>
+</nav>

@@ -1,0 +1,38 @@
+footer {
+  padding: 40px 48px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+  letter-spacing: 0.1em; color: var(--white); text-decoration: none;
+}
+.footer-logo span { color: var(--accent); }
+.footer-copy {
+  font-family: 'Space Mono', monospace; font-size: 0.62rem;
+  color: var(--mid); text-align: center;
+}
+.footer-social { display: flex; gap: 24px; }
+.footer-social a {
+  font-family: 'Space Mono', monospace; font-size: 0.62rem;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--mid); text-decoration: none; transition: color 0.2s;
+}
+.footer-social a:hover { color: var(--accent); }
+
+.floating-badge {
+  position: fixed; bottom: 32px; right: 32px; z-index: 200;
+  width: 72px; height: 72px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--accent); border-radius: 50%;
+  text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px rgba(255,60,0,0.4);
+  animation: badgePulse 3s ease-in-out infinite;
+}
+.floating-badge:hover { transform: scale(1.1); box-shadow: 0 8px 40px rgba(255,60,0,0.6); }
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(255,60,0,0.4); }
+  50% { box-shadow: 0 4px 40px rgba(255,60,0,0.7); }
+}
+.floating-badge svg { width: 28px; height: 28px; fill: var(--bg); }

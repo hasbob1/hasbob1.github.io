@@ -1,0 +1,13 @@
+---
+import { profile, socials } from '../data/site';
+---
+<footer>
+  <a href="#hero" class="footer-logo">{profile.brand[0]}<span>{profile.brand[1]}</span></a>
+  <p class="footer-copy">© {new Date().getFullYear()} {profile.name} · {profile.nickname} · All Rights Reserved</p>
+  <div class="footer-social">
+    {socials.map((s) => <a href={`https://${s.url}`} target="_blank" rel="noopener noreferrer">{s.platform}</a>)}
+  </div>
+</footer>
+<a href="#contact" class="floating-badge" aria-label="Hire me">
+  <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+</a>

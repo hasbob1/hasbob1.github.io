@@ -1,0 +1,20 @@
+---
+import { socials } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+---
+<section id="social">
+  <SectionHeading label="Follow the Journey" line1="SOCIAL" line2="MEDIA" />
+  <div class="social-grid">
+    {socials.map((s, i) => (
+      <a href={`https://${s.url}`} target="_blank" rel="noopener noreferrer" class={`social-card reveal reveal-delay-${i + 1}`}>
+        <div class="social-card-glow"></div>
+        <div class="social-platform">{s.platform}</div>
+        <div class="social-handle">{s.handle}</div>
+        <div class="social-url">{s.url}</div>
+        <div class="social-followers">{s.followers}K</div>
+        <div class="social-followers-label">Followers</div>
+        <div class="social-arrow">↗</div>
+      </a>
+    ))}
+  </div>
+</section>

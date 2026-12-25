@@ -1,0 +1,28 @@
+---
+import { profile, socials } from '../data/site';
+const stats = [
+  { value: profile.totalFollowers, suffix: 'K+', label: 'Total Followers' },
+  ...socials.map((s) => ({ value: s.followers, suffix: 'K', label: s.platform })),
+];
+---
+<section id="hero">
+  <div class="hero-bg-text" aria-hidden="true">{profile.nickname}</div>
+  <div class="hero-inner">
+    <div class="hero-tag reveal">Available for Projects</div>
+    <h1 class="hero-name reveal reveal-delay-1">{profile.nickname}<span>CREATIVE</span></h1>
+    <p class="hero-subtitle reveal reveal-delay-2"><strong>{profile.name}</strong> — {profile.roles}</p>
+    <div class="hero-stats reveal reveal-delay-3">
+      {stats.map((s) => (
+        <div class="stat-item">
+          <span class="stat-num" data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span>
+          <span class="stat-label">{s.label}</span>
+        </div>
+      ))}
+    </div>
+    <div class="hero-btns reveal reveal-delay-4">
+      <a href="#services" class="btn-primary">View Services →</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true"><div class="hero-scroll-line"></div>Scroll</div>
+</section>

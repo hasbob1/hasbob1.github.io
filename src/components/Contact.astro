@@ -1,0 +1,37 @@
+---
+import { budgets, contact, serviceOptions } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+const info = [['✉', 'Contact', 'Via Social DMs'], ['📍', 'Location', 'Available Worldwide'], ['⚡', 'Response Time', 'Within 24 Hours']];
+const selects = [['service', 'Service Needed', serviceOptions], ['budget', 'Project Budget', budgets]] as const;
+---
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <SectionHeading label="Let's Work Together" line1="START A" line2="PROJECT" />
+      <p class="contact-desc reveal reveal-delay-2">Ready to bring your vision to life? Whether you need a brand identity, video content, or a custom software solution — I'm just a message away.</p>
+      <div class="contact-info-list reveal reveal-delay-3">
+        {info.map(([icon, label, val]) => (
+          <div class="contact-info-item">
+            <div class="contact-info-icon">{icon}</div>
+            <div><div class="contact-info-label">{label}</div><div class="contact-info-val">{val}</div></div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <form class="contact-form reveal reveal-delay-2" data-endpoint={contact.formEndpoint} data-dm={contact.dmUrl}>
+      <div class="form-row">
+        <label class="form-group"><span class="form-label">First Name</span><input class="form-input" name="firstName" required /></label>
+        <label class="form-group"><span class="form-label">Last Name</span><input class="form-input" name="lastName" /></label>
+      </div>
+      <label class="form-group"><span class="form-label">Email Address</span><input class="form-input" type="email" name="email" required /></label>
+      {selects.map(([name, label, options]) => (
+        <label class="form-group"><span class="form-label">{label}</span>
+          <select class="form-select" name={name}><option value="">Select...</option>{options.map((o) => <option>{o}</option>)}</select>
+        </label>
+      ))}
+      <label class="form-group"><span class="form-label">Tell Me About Your Project</span><textarea class="form-textarea" name="message" required></textarea></label>
+      <button class="form-submit" type="submit">{contact.formEndpoint ? 'Send Message' : 'Copy & Open Instagram'}</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+---
+import { profile } from '../data/site';
+import SectionHeading from './SectionHeading.astro';
+const facts = [
+  ['Graphic Designer', `Since ${profile.since}`], ['Video Editor', `Since ${profile.since}`],
+  ['Software & AI Engineer', 'Active'], ['Total Social Reach', `${profile.totalFollowers}K+`],
+  ['Based in', 'Online · Worldwide'],
+];
+---
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">HB</div>
+      <div class="about-visual-label">{profile.name} · {profile.nickname} · Est. {profile.since}</div>
+    </div>
+    <div>
+      <SectionHeading label="The Person Behind It" line1="ABOUT" line2="ME" />
+      <p class="about-bio reveal reveal-delay-2">
+        I'm <strong>{profile.name}</strong>, widely known as <strong>{profile.nickname}</strong> — a creative technologist operating at the intersection of design, storytelling, and software engineering.<br /><br />
+        With over <strong>{profile.totalFollowers},000 followers</strong> across platforms, I've spent years building an audience while refining my craft. I don't just make things look good — I engineer experiences that resonate and convert. Whether it's a brand identity, a viral video, or an AI-powered product, I bring the same obsessive attention to every pixel and every line of code.
+      </p>
+      <ul class="about-list reveal reveal-delay-3">
+        {facts.map(([k, v]) => <li>{k} <span>{v}</span></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
